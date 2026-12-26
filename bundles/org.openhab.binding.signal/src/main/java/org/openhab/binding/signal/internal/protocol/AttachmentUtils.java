@@ -17,10 +17,10 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
+import org.eclipse.jetty.client.CompletableResponseListener;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.FutureResponseListener;
+import org.eclipse.jetty.client.Request;
 import org.eclipse.jetty.http.HttpMethod;
 
 /**
@@ -39,9 +39,7 @@ public class AttachmentUtils {
             throws AttachmentCreationException {
         Request request = httpClient.newRequest(httpUrl).method(HttpMethod.GET).idleTimeout(5, TimeUnit.SECONDS);
         try {
-            FutureResponseListener listener = new FutureResponseListener(request, 10 * 1024 * 1024);
-            request.send(listener);
-            ContentResponse contentResponse = listener.get();
+            ContentResponse contentResponse = new CompletableResponseListener(request, 10 * 1024 * 1024).send().get();
             if (contentResponse.getStatus() == 200) {
                 byte[] fileContent = contentResponse.getContent();
                 String mimeType = contentResponse.getMediaType();

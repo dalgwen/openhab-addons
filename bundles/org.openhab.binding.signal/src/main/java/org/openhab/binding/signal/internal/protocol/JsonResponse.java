@@ -14,7 +14,7 @@ package org.openhab.binding.signal.internal.protocol;
 
 import org.eclipse.jdt.annotation.Nullable;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import com.google.gson.JsonElement;
 
 /**
  *
@@ -99,7 +99,7 @@ public class JsonResponse<T> {
          * This may be omitted.
          * The value of this member is defined by the Server (e.g. detailed error information, nested errors etc.).
          */
-        JsonNode data;
+        JsonElement data;
 
         public int getCode() {
             return code;
@@ -109,7 +109,7 @@ public class JsonResponse<T> {
             return message;
         }
 
-        public JsonNode getData() {
+        public JsonElement getData() {
             return data;
         }
     }

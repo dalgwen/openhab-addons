@@ -1,5 +1,3 @@
-package org.openhab.binding.signal.internal.protocol.service;
-
 /*
  * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
