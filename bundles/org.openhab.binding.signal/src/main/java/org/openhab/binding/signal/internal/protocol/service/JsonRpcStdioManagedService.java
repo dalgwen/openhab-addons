@@ -27,7 +27,7 @@ import org.openhab.binding.signal.internal.protocol.SignalAccountManager;
 @NonNullByDefault
 public class JsonRpcStdioManagedService extends JsonRpcStdioAbstractService {
 
-    private static final String DEFAULT_VERSION = "0.14.8";
+    private static final String DEFAULT_VERSION = "0.14.11";
     public static final String SIGNAL_CLI_RELEASE_DIRECTORY = "signal-cli-release";
     private final Path userDataPath;
     private final VersionManager versionManager;
