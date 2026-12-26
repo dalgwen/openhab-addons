@@ -1,7 +1,7 @@
 package org.openhab.binding.signal.internal.protocol.service;
 
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -12,6 +12,9 @@ package org.openhab.binding.signal.internal.protocol.service;
  *
  * SPDX-License-Identifier: EPL-2.0
  */
+
+package org.openhab.binding.signal.internal.protocol.service;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
